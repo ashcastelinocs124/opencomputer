@@ -30,25 +30,74 @@ final class InputPanel: NSObject, NSTextFieldDelegate {
     }
 
     private func createPanel() {
+        let panelWidth: CGFloat = 600
+        let panelHeight: CGFloat = 52
+
         let panel = NSPanel(
-            contentRect: NSRect(x: 0, y: 0, width: 500, height: 60),
-            styleMask: [.titled, .closable, .nonactivatingPanel, .hudWindow],
+            contentRect: NSRect(x: 0, y: 0, width: panelWidth, height: panelHeight),
+            styleMask: [.borderless, .nonactivatingPanel],
             backing: .buffered,
             defer: false
         )
-        panel.title = "OpenComputer — What should I do?"
         panel.level = .floating
         panel.isFloatingPanel = true
         panel.becomesKeyOnlyIfNeeded = false
         panel.hidesOnDeactivate = false
+        panel.isOpaque = false
+        panel.backgroundColor = .clear
+        panel.hasShadow = true
 
-        let textField = NSTextField(frame: NSRect(x: 16, y: 16, width: 468, height: 28))
-        textField.placeholderString = "Type your task and press Enter..."
-        textField.font = .systemFont(ofSize: 16)
+        // Rounded content view
+        let contentView = NSView(frame: NSRect(x: 0, y: 0, width: panelWidth, height: panelHeight))
+        contentView.wantsLayer = true
+        contentView.layer?.cornerRadius = 20
+        contentView.layer?.masksToBounds = true
+        panel.contentView = contentView
+
+        // Vibrancy / dark translucent background
+        let visualEffect = NSVisualEffectView(frame: contentView.bounds)
+        visualEffect.autoresizingMask = [.width, .height]
+        visualEffect.material = .hudWindow
+        visualEffect.blendingMode = .behindWindow
+        visualEffect.state = .active
+        visualEffect.wantsLayer = true
+        visualEffect.layer?.cornerRadius = 20
+        visualEffect.layer?.masksToBounds = true
+        contentView.addSubview(visualEffect)
+
+        // Search icon
+        let iconSize: CGFloat = 20
+        let iconView = NSImageView(frame: NSRect(x: 16, y: (panelHeight - iconSize) / 2, width: iconSize, height: iconSize))
+        if let img = NSImage(systemSymbolName: "magnifyingglass", accessibilityDescription: "Search") {
+            let config = NSImage.SymbolConfiguration(pointSize: 16, weight: .medium)
+            iconView.image = img.withSymbolConfiguration(config)
+            iconView.contentTintColor = .secondaryLabelColor
+        }
+        contentView.addSubview(iconView)
+
+        // Text field — borderless, transparent
+        let fieldX: CGFloat = 44
+        let fieldWidth: CGFloat = panelWidth - fieldX - 16
+        let textField = NSTextField(frame: NSRect(x: fieldX, y: (panelHeight - 28) / 2, width: fieldWidth, height: 28))
+        textField.placeholderString = "What should I do?"
+        textField.font = .systemFont(ofSize: 20, weight: .light)
+        textField.textColor = .white
+        textField.backgroundColor = .clear
+        textField.isBordered = false
+        textField.focusRingType = .none
+        textField.drawsBackground = false
         textField.delegate = self
         textField.target = self
         textField.action = #selector(textFieldAction(_:))
-        panel.contentView?.addSubview(textField)
+        // Style the placeholder
+        textField.placeholderAttributedString = NSAttributedString(
+            string: "What should I do?",
+            attributes: [
+                .foregroundColor: NSColor.white.withAlphaComponent(0.4),
+                .font: NSFont.systemFont(ofSize: 20, weight: .light)
+            ]
+        )
+        contentView.addSubview(textField)
 
         self.panel = panel
         self.textField = textField
