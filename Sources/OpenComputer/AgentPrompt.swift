@@ -34,7 +34,9 @@ public enum AgentPrompt {
         - Use element_index to target elements, never guess coordinates
         - If the UI hasn't changed after an action, try a different approach
         - If stuck for more than 3 attempts, use the "error" action
-        - Use "done" as soon as the task is complete
+        - CRITICAL: Read the FULL task carefully. Tasks often have multiple parts (e.g., "open X AND do Y"). Do NOT use "done" until EVERY part of the task is complete. Break the task into subtasks mentally and track your progress through each one.
+        - Only use "done" when you have fully completed ALL parts of the task, not just the first part
+        - After completing one subtask, re-read the original task to check what remains
         """
 
     public static func userMessage(task: String, elements: [UIElement]) -> String {
@@ -53,7 +55,7 @@ public enum AgentPrompt {
         """
     }
 
-    public static func followUpMessage(elements: [UIElement]) -> String {
+    public static func followUpMessage(task: String, elements: [UIElement]) -> String {
         let elementsText: String
         if elements.isEmpty {
             elementsText = "No UI elements found in the frontmost application."
@@ -64,6 +66,9 @@ public enum AgentPrompt {
         return """
         Action executed. Updated UI elements:
         \(elementsText)
+
+        Reminder — the FULL task is: \(task)
+        Have you completed ALL parts? If not, continue working.
         """
     }
 }

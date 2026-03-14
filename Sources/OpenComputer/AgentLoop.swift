@@ -101,7 +101,7 @@ final class AgentLoop {
             }
 
             let updatedElements = AccessibilityTreeReader.readFrontmostApp()
-            messages.append(["role": "user", "content": AgentPrompt.followUpMessage(elements: updatedElements)])
+            messages.append(["role": "user", "content": AgentPrompt.followUpMessage(task: userTask, elements: updatedElements)])
         }
 
         delegate?.agentLoop(self, didFail: "Reached max steps (\(maxSteps))")
