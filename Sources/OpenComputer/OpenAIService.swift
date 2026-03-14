@@ -39,7 +39,6 @@ final class OpenAIService {
         let body: [String: Any] = [
             "model": model,
             "max_completion_tokens": Config.maxTokens,
-            "temperature": 0,
             "messages": messages
         ]
 
