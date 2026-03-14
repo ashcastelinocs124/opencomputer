@@ -1,5 +1,10 @@
 import AppKit
 
+/// Borderless panels can't become key by default — override to allow typing.
+class KeyablePanel: NSPanel {
+    override var canBecomeKey: Bool { true }
+}
+
 @MainActor
 protocol InputPanelDelegate: AnyObject {
     func inputPanel(_ panel: InputPanel, didSubmitTask task: String)
@@ -33,7 +38,7 @@ final class InputPanel: NSObject, NSTextFieldDelegate {
         let panelWidth: CGFloat = 600
         let panelHeight: CGFloat = 52
 
-        let panel = NSPanel(
+        let panel = KeyablePanel(
             contentRect: NSRect(x: 0, y: 0, width: panelWidth, height: panelHeight),
             styleMask: [.borderless, .nonactivatingPanel],
             backing: .buffered,
