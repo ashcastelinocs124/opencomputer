@@ -113,10 +113,10 @@ You'll see a computer icon appear in your menu bar — the agent is ready.
 │  Max 50 steps, stoppable           │    │
 ├─────────────────────────────────────┤    │
 │ AccessibilityTreeReader             │    │
-│  Walks AXUIElement tree (depth 4,   │    │
-│  max 150 elements) to build         │    │
-│  UIElement list with roles, labels, │    │
-│  values, and center coordinates     │    │
+│  Profile-guided AXUIElement walk.   │    │
+│  Skips wrapper nodes, goes deep on  │    │
+│  content branches, shallow on menus │    │
+│  Per-app profiles cached to disk    │    │
 ├─────────────────────────────────────┤    │
 │ OpenAIService                       │    │
 │  Sends messages to GPT-5 via        │    │
@@ -175,8 +175,10 @@ opencomputer/
 | Max tokens per response | `Config.swift` | 2048 |
 | API timeout | `Config.swift` | 60 seconds |
 | Max steps per task | `AgentLoop.swift` | 50 |
-| Tree walk depth | `AccessibilityTreeReader.swift` | 4 levels |
-| Max UI elements | `AccessibilityTreeReader.swift` | 150 |
+| Tree walk depth | `AppProfile` / `AccessibilityTreeReader.swift` | Adaptive: 2-10 per branch |
+| Max UI elements | `AccessibilityTreeReader.swift` | 300 (guided), 200 (fallback) |
+| Mapping model | `Config.swift` | `gpt-4o-mini` |
+| Profile cache | `~/Library/Application Support/OpenComputer/profiles/` | Per bundle ID |
 | GPT model | `OpenAIService.swift` | `gpt-5` |
 
 ## Supported actions

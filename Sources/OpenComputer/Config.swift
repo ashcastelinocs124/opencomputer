@@ -2,7 +2,10 @@ import Foundation
 
 enum Config {
     static let maxTokens = 2048
-    static let apiTimeout: TimeInterval = 60
+    static let apiTimeout: TimeInterval = 120
+    static let heavyModel = "gpt-5"
+    static let lightModel = "gpt-4o"
+    static let mappingModel = "gpt-4o-mini"
 
     static var apiKey: String? {
         let supportDir = FileManager.default.homeDirectoryForCurrentUser
